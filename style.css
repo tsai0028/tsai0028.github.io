@@ -1,0 +1,242 @@
+/* =====================================================
+   履歷網站的樣式（顏色、字體、排版）
+   新手只需要改最上面 :root 裡的「顏色」就好，
+   其他部分看不懂沒關係，可以先不要動。
+   ===================================================== */
+
+:root {
+  /* ✏️ 主題色：印章、標題、連結底線都會跟著變。想換顏色就改這一行！
+        朱紅 #B8432F ／ 藍 #2B5F75 ／ 綠 #3E6B48 ／ 紫 #5B4A8A ／ 黑 #2A2E33 */
+  --theme: #B8432F;
+
+  --ink: #23272B;     /* 內文字的顏色 */
+  --muted: #646B72;   /* 日期、說明等次要文字 */
+  --line: #E4E6E8;    /* 分隔線 */
+  --paper: #FFFFFF;   /* 履歷紙的底色 */
+  --desk: #E9ECED;    /* 紙張外面的背景 */
+}
+
+/* ---------- 基本設定 ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--theme);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+a:hover { color: var(--theme); }
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- 履歷「紙」 ---------- */
+.sheet {
+  max-width: 860px;
+  margin: 56px auto;
+  padding: 64px 72px 40px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(35, 39, 43, 0.06), 0 12px 40px rgba(35, 39, 43, 0.08);
+}
+
+/* ---------- 抬頭 ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 36px;
+  border-bottom: 3px solid var(--ink);
+}
+
+/* 印章：只要改字，不用改這裡。
+   如果你放了 2 個字，把 font-size 從 44px 改成 30px */
+.seal {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  background: var(--theme);
+  color: #fff;
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  border-radius: 10px;
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -9px;
+  transform: rotate(-4deg);
+  animation: stamp 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.25s both;
+}
+
+/* 開頁時印章「蓋下去」的動畫 */
+@keyframes stamp {
+  0%   { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+  60%  { opacity: 1; transform: scale(0.93) rotate(-3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+
+.photo {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.name {
+  margin: 0;
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 6vw, 3.1rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.tagline {
+  margin: 0.5rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+/* ---------- 每一個區塊（關於我、學歷、經歷…） ---------- */
+.block {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 2rem;
+  padding: 2.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.block h2 {
+  margin: 0;
+  color: var(--theme);
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  line-height: 1.75;
+}
+
+.block-body p { margin: 0; }
+
+h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* 一筆學歷／經歷：左邊日期、右邊內容 */
+.entry {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+}
+.entry + .entry { margin-top: 1.5rem; }
+
+.when {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+
+.what p,
+.work p { color: #41474D; }
+
+.work + .work { margin-top: 1.3rem; }
+
+/* 技能標籤 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #F6F7F8;
+  font-size: 0.92rem;
+}
+
+/* 頁尾 */
+.footer {
+  padding-top: 1.8rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.footer p { margin: 0; }
+
+/* ---------- 手機版（螢幕比較窄的時候） ---------- */
+@media (max-width: 680px) {
+  .sheet {
+    margin: 0;
+    padding: 36px 22px 28px;
+    box-shadow: none;
+  }
+  .masthead {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .seal {
+    width: 72px;
+    height: 72px;
+    font-size: 34px;
+    outline-offset: -7px;
+  }
+  .block {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 1.7rem 0;
+  }
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* 不喜歡動畫的人（系統設定「減少動態效果」）就不播放 */
+@media (prefers-reduced-motion: reduce) {
+  .seal { animation: none; }
+}
+
+/* ---------- 列印成 PDF（在瀏覽器按 Ctrl+P / ⌘+P） ---------- */
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff; }
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .seal { animation: none; }
+  .block { break-inside: avoid; }
+  a { text-decoration: none; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ✏️ 改這裡：瀏覽器分頁上顯示的標題 -->
+  <title>王小明｜個人履歷</title>
+  <meta name="description" content="王小明的個人履歷網站">
+
+  <!-- 標題用的明體字型（不用改） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+
+  <!-- 樣式檔：檔名必須是 style.css（全部小寫），而且要跟這個檔案放在同一層 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  ================================================================
+  📌 怎麼改這個網站？
+  1. 只要改「✏️ 改這裡」附近、在 > 和 < 中間的中文字就好。
+  2. 尖括號 < > 裡面的英文是網頁的「骨架」，不要刪掉。
+  3. 想多加一筆經歷：把一整段 <div class="entry"> ... </div> 複製一份貼在下面。
+  4. ⚠️ 這個網站全世界都看得到：不要放電話、住址、身分證字號、生日。
+  ================================================================
+-->
+
+  <main class="sheet">
+
+    <!-- ===== 抬頭：印章、名字、一句話介紹、聯絡方式 ===== -->
+    <header class="masthead">
+
+      <!-- ✏️ 改這裡：印章放你的姓（建議 1 個字）；英文名可以放縮寫，例如 XM -->
+      <div class="seal" aria-hidden="true">王</div>
+
+      <!--
+        想放照片代替印章？
+        (1) 先把照片上傳到同一個 repository，檔名改成 photo.jpg（全部小寫、不要有中文或空白）
+        (2) 刪掉上面那一行 <div class="seal" ...>王</div>
+        (3) 把下面這行前後的註解符號拿掉，讓它生效：
+        <img class="photo" src="photo.jpg" alt="王小明的照片">
+      -->
+
+      <div class="masthead-text">
+        <!-- ✏️ 改這裡：你的名字 -->
+        <h1 class="name">王小明</h1>
+
+        <!-- ✏️ 改這裡：用一句話介紹自己（現在在做什麼、想往哪裡走） -->
+        <p class="tagline">資訊管理學系二年級，正在學網頁設計，想做出好用又好看的介面。</p>
+
+        <!-- ✏️ 改這裡：聯絡方式。your-username 要換成你的 GitHub 帳號 -->
+        <ul class="contact">
+          <li><a href="mailto:xiaoming@example.com">xiaoming@example.com</a></li>
+          <li><a href="https://github.com/your-username">github.com/your-username</a></li>
+          <li>台中市</li>
+        </ul>
+      </div>
+    </header>
+
+
+    <!-- ===== 關於我 ===== -->
+    <section class="block">
+      <h2>關於我</h2>
+      <div class="block-body">
+        <!-- ✏️ 改這裡：2～4 句話。你喜歡什麼、擅長什麼、正在學什麼 -->
+        <p>我喜歡把複雜的事情整理清楚。在系學會辦活動時，我負責做報名表單和活動網頁，發現自己很享受「讓別人用起來更順手」的過程，所以開始自學 HTML 和 CSS。這個網站就是我的第一個作品。</p>
+      </div>
+    </section>
+
+
+    <!-- ===== 學歷 ===== -->
+    <section class="block">
+      <h2>學歷</h2>
+      <div class="block-body">
+
+        <!-- 一筆學歷 = 一個 entry。複製整段就能多加一筆 -->
+        <div class="entry">
+          <p class="when">2025 – 現在</p>
+          <div class="what">
+            <h3>國立○○大學　資訊管理學系</h3>
+            <p>大學部二年級。修過程式設計、資料庫系統、網頁設計。</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <p class="when">2022 – 2025</p>
+          <div class="what">
+            <h3>市立○○高級中學</h3>
+            <p>資訊社社員，參與校慶攤位的網路投票系統。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===== 經歷（打工、實習、社團、志工都可以） ===== -->
+    <section class="block">
+      <h2>經歷</h2>
+      <div class="block-body">
+
+        <div class="entry">
+          <p class="when">2026.07 – 08</p>
+          <div class="what">
+            <h3>○○科技公司　暑期實習生</h3>
+            <p>協助整理產品說明網頁，學會和設計師、工程師一起確認需求。</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <p class="when">2026.02</p>
+          <div class="what">
+            <h3>○○國小寒假程式營　助教</h3>
+            <p>帶 20 位國小學生用 Scratch 做出第一個小遊戲。</p>
+          </div>
+        </div>
+
+        <div class="entry">
+          <p class="when">2025.09 – 2026.06</p>
+          <div class="what">
+            <h3>資管系學會　活動組長</h3>
+            <p>籌辦迎新與期末成果展，帶領 8 人團隊、管理 3 萬元活動預算。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===== 技能：一個 <li> 就是一個標籤，可以自由增減 ===== -->
+    <section class="block">
+      <h2>技能</h2>
+      <div class="block-body">
+        <ul class="tags">
+          <li>HTML / CSS</li>
+          <li>GitHub</li>
+          <li>Excel 樞紐分析</li>
+          <li>Canva 設計</li>
+          <li>活動企劃</li>
+          <li>英文（多益 785）</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ===== 作品：有網址就放連結，沒有也可以只寫說明 ===== -->
+    <section class="block">
+      <h2>作品</h2>
+      <div class="block-body">
+
+        <div class="work">
+          <h3><a href="https://github.com/your-username/your-username.github.io">個人履歷網站</a></h3>
+          <p>就是你正在看的這個網站，用 GitHub Pages 免費架設。</p>
+        </div>
+
+        <div class="work">
+          <h3>資管系期末成果展活動網頁</h3>
+          <p>活動介紹、報名表單和場地地圖，活動期間約 600 人次瀏覽。</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ✏️ 改這裡：最後更新日期 -->
+    <footer class="footer">
+      <p>最後更新：2026 年 12 月｜這個網站用 GitHub Pages 架設</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
