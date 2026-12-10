@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- ✏️ 改這裡：瀏覽器分頁上顯示的標題 -->
-  <title>蔡小明｜個人履歷</title>
-  <meta name="description" content="蔡小明的個人履歷網站">
+  <title>王小明｜個人履歷</title>
+  <meta name="description" content="王小明的個人履歷網站">
 
   <!-- 標題用的明體字型（不用改） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,6 +20,9 @@
 
 <!--
   ================================================================
+  📌 這是「進階版」：多了一個互動 —— 點印章，就能在頁面上蓋章。
+     要上傳 3 個檔案：index.html、style.css、script.js（互動效果在 script.js，不用改它）。
+
   📌 怎麼改這個網站？
   1. 只要改「✏️ 改這裡」附近、在 > 和 < 中間的中文字就好。
   2. 尖括號 < > 裡面的英文是網頁的「骨架」，不要刪掉。
@@ -33,20 +36,25 @@
     <!-- ===== 抬頭：印章、名字、一句話介紹、聯絡方式 ===== -->
     <header class="masthead">
 
-      <!-- ✏️ 改這裡：印章放你的姓（建議 1 個字）；英文名可以放縮寫，例如 XM -->
-      <div class="seal" aria-hidden="true">王</div>
+      <!-- ✏️ 改這裡：印章放你的姓（建議 1 個字）；英文名可以放縮寫，例如 XM。
+           蓋出來的章會自動用這裡的字。 -->
+      <div class="seal-wrap">
+        <button class="seal" type="button" aria-pressed="false" aria-label="拿起印章，在頁面上蓋章">王</button>
+        <!-- ✏️ 可以改：印章下面的小提示 -->
+        <p class="seal-hint">點印章，蓋個章</p>
+      </div>
 
       <!--
-        想放照片代替印章？
+        想放照片代替印章？（換成照片後，蓋章互動會自動關掉）
         (1) 先把照片上傳到同一個 repository，檔名改成 photo.jpg（全部小寫、不要有中文或空白）
-        (2) 刪掉上面那一行 <div class="seal" ...>王</div>
+        (2) 刪掉上面整段 <div class="seal-wrap"> ... </div>
         (3) 把下面這行前後的註解符號拿掉，讓它生效：
         <img class="photo" src="photo.jpg" alt="王小明的照片">
       -->
 
       <div class="masthead-text">
         <!-- ✏️ 改這裡：你的名字 -->
-        <h1 class="name">蔡小明</h1>
+        <h1 class="name">王小明</h1>
 
         <!-- ✏️ 改這裡：用一句話介紹自己（現在在做什麼、想往哪裡走） -->
         <p class="tagline">資訊管理學系二年級，正在學網頁設計，想做出好用又好看的介面。</p>
@@ -172,5 +180,7 @@
 
   </main>
 
+  <!-- 互動效果（蓋章）：檔名必須是 script.js，不用改 -->
+  <script src="script.js"></script>
 </body>
 </html>

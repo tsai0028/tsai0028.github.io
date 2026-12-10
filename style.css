@@ -63,11 +63,19 @@ a:focus-visible {
 
 /* 印章：只要改字，不用改這裡。
    如果你放了 2 個字，把 font-size 從 44px 改成 30px */
+.seal-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
 .seal {
   width: 92px;
   height: 92px;
   display: grid;
   place-items: center;
+  padding: 0;
+  border: 0;
   background: var(--theme);
   color: #fff;
   font-family: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
@@ -75,10 +83,27 @@ a:focus-visible {
   font-size: 44px;
   line-height: 1;
   border-radius: 10px;
-  outline: 2px solid rgba(255, 255, 255, 0.85);
-  outline-offset: -9px;
+  box-shadow: inset 0 0 0 7px var(--theme), inset 0 0 0 9px rgba(255, 255, 255, 0.85);
   transform: rotate(-4deg);
-  animation: stamp 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.25s both;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: stamp 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.25s backwards;
+}
+.seal:hover { transform: translateY(-2px) rotate(-8deg); }
+.seal:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+
+/* 印章被拿起來的樣子 */
+.seal[aria-pressed="true"] {
+  transform: translateY(-8px) rotate(-12deg) scale(1.05);
+  box-shadow: inset 0 0 0 7px var(--theme), inset 0 0 0 9px rgba(255, 255, 255, 0.85),
+              0 14px 22px rgba(35, 39, 43, 0.28);
+}
+
+.seal-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 /* 開頁時印章「蓋下去」的動畫 */
@@ -204,11 +229,12 @@ h3 {
     grid-template-columns: 1fr;
     gap: 20px;
   }
+  .seal-wrap { justify-items: start; }
   .seal {
     width: 72px;
     height: 72px;
     font-size: 34px;
-    outline-offset: -7px;
+    box-shadow: inset 0 0 0 6px var(--theme), inset 0 0 0 8px rgba(255, 255, 255, 0.85);
   }
   .block {
     grid-template-columns: 1fr;
@@ -221,9 +247,109 @@ h3 {
   }
 }
 
+/* =====================================================
+   以下是「蓋章」互動用的樣式，不用改
+   ===================================================== */
+body { overflow-x: clip; }
+.sheet { position: relative; }
+
+/* 蓋在頁面上的章 */
+.stamp-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.imprint {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: var(--o);
+  transform: translate(-50%, -50%) rotate(var(--r));
+  animation: imprint 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+.imprint svg { display: block; width: 100%; height: 100%; }
+@keyframes imprint {
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--r)) scale(1.4); }
+  to   { opacity: var(--o); transform: translate(-50%, -50%) rotate(var(--r)) scale(1); }
+}
+
+/* 跟著滑鼠移動的半透明印章 */
+.stamp-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.stamp-ghost.show { opacity: 0.6; }
+.ghost-inner { width: 100%; height: 100%; transform: rotate(-8deg); }
+.ghost-inner svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgba(35, 39, 43, 0.3)); }
+.ghost-inner.press { animation: press 0.2s ease-out; }
+@keyframes press {
+  45% { transform: rotate(-8deg) scale(0.86); }
+}
+
+/* 蓋章時，紙張輕輕震一下 */
+.sheet.jolt { animation: jolt 0.16s ease-out; }
+@keyframes jolt {
+  40% { transform: translateY(2px); }
+}
+
+/* 蓋章模式：滑鼠游標換成印章 */
+body.stamping { -webkit-user-select: none; user-select: none; }
+@media (pointer: fine) {
+  body.stamping, body.stamping a, body.stamping button.seal { cursor: none; }
+}
+
+/* 畫面下方的蓋章工具列 */
+.stamp-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(35, 39, 43, 0.25);
+  transform: translate(-50%, 160%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+body.stamping .stamp-bar {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  transition: transform 0.25s ease;
+}
+.stamp-bar button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.stamp-bar button.done { background: var(--theme); }
+.stamp-bar button:disabled { opacity: 0.4; cursor: default; }
+.stamp-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 /* 不喜歡動畫的人（系統設定「減少動態效果」）就不播放 */
 @media (prefers-reduced-motion: reduce) {
-  .seal { animation: none; }
+  .seal, .imprint, .ghost-inner.press, .sheet.jolt { animation: none; }
+  .seal, .stamp-bar, .stamp-ghost { transition: none; }
 }
 
 /* ---------- 列印成 PDF（在瀏覽器按 Ctrl+P / ⌘+P） ---------- */
@@ -237,6 +363,7 @@ h3 {
     box-shadow: none;
   }
   .seal { animation: none; }
+  .seal-hint, .stamp-layer, .stamp-ghost, .stamp-bar { display: none; }
   .block { break-inside: avoid; }
   a { text-decoration: none; }
 }
